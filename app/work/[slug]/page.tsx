@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Letters } from "@/components/Letters";
 import { projects } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,9 +35,10 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article>
       <div className="top">
+        <div className="sun" aria-hidden="true" />
         <div className="w">
           <Link className="back" href="/#work">All projects</Link>
-          <h1>{p.name}</h1>
+          <Letters text={p.name} step={0.05} />
           <p className="tag">{p.tag}</p>
           <p className="l">{p.intro}</p>
           <div className="act">

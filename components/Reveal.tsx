@@ -4,9 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const blocks = [
-  ".s h2", ".grid .pic", ".grid article > div", ".wp > p", ".wp li", ".txt p", ".rows > div",
+  ".main", ".s h2", ".grid .pic", ".grid article > div", ".wp > p", ".wp li", ".txt p", ".rows > div",
   ".case h2", ".note", ".shots figure", ".hard > div", ".does li", ".next",
-  ".end h2", ".end .l", ".end .act", ".end ul",
+  ".end h2", ".end .l", ".end .act", ".end ul", ".copy",
 ].join();
 
 // Everything fades up into place, once, when you reach it. Things that arrive together go one after another.

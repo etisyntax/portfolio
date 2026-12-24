@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { Letters } from "@/components/Letters";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -101,9 +102,7 @@ export function Hero() {
       </div>
       <div className="veil" aria-hidden="true" />
       <div className="name">
-        <h1 aria-label={site.name}>
-          {[...site.name].map((letter, i) => <span key={i} aria-hidden="true">{letter}</span>)}
-        </h1>
+        <Letters text={site.name} />
         <p>Web developer. I build complete websites with React and Next.js.</p>
         <div className="act">
           <a className="btn" href="#work">See my work</a>
