@@ -35,7 +35,7 @@ nav a { text-decoration: none; font-weight: 600; min-height: 44px; display: inli
 .scene { position: absolute; inset: 0; perspective: 1300px; }
 .stage { position: absolute; inset: 0; transform: rotateY(calc(var(--mx) * 10deg)) rotateX(calc(var(--my) * -8deg)); }
 .pan { position: absolute; width: min(35vw, 520px); translate: calc(var(--dx) * var(--sc)) calc(var(--dy) * var(--sc)); animation: arrive 1s var(--out) backwards; }
-.tilt { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 40px 70px -20px #000; transform: var(--t); animation: drift 9s ease-in-out infinite alternate; }
+.tilt { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 40px 70px -20px #000; transform: var(--t); animation: drift 6s ease-in-out infinite alternate; }
 .tilt::after { content: ""; position: absolute; inset: 0; background: var(--s); transition: opacity .5s ease; }
 .lit .tilt::after { opacity: .4; }
 .tilt img, .pic img { aspect-ratio: 1440 / 860; object-fit: cover; object-position: top; }
@@ -43,17 +43,23 @@ nav a { text-decoration: none; font-weight: 600; min-height: 44px; display: inli
 .p2 { right: 6%; top: 15%; --dx: 16vw; --dy: -8vh; --t: perspective(1300px) translateZ(-60px) rotateY(-32deg) rotateX(8deg) rotateZ(5deg); --s: linear-gradient(-75deg, rgba(9, 10, 14, .84), rgba(20, 12, 8, .36)); animation-delay: .18s; }
 .p3 { left: 15%; bottom: -9%; --dx: -12vw; --dy: 10vh; --t: perspective(1300px) translateZ(-160px) rotateX(-22deg) rotateY(18deg) rotateZ(6deg); --s: linear-gradient(rgba(12, 10, 10, .55), rgba(9, 10, 14, .9)); animation-delay: .26s; }
 .p4 { right: 14%; bottom: -11%; --dx: 12vw; --dy: 10vh; --t: perspective(1300px) translateZ(-120px) rotateX(-20deg) rotateY(-20deg) rotateZ(-7deg); --s: linear-gradient(rgba(12, 10, 10, .55), rgba(9, 10, 14, .9)); animation-delay: .34s; }
-.p2 .tilt { animation-duration: 11s; animation-delay: -4s; }
-.p3 .tilt { animation-duration: 12s; animation-delay: -7s; }
-.p4 .tilt { animation-duration: 10s; animation-delay: -2s; }
+.p2 .tilt { animation-duration: 7s; animation-delay: -4s; }
+.p3 .tilt { animation-duration: 8s; animation-delay: -5s; }
+.p4 .tilt { animation-duration: 6.5s; animation-delay: -2s; }
 .veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(56% 34% at 50% 53%, rgba(10, 10, 13, .93) 25%, rgba(10, 10, 13, .62) 62%, transparent); }
-.name { position: relative; z-index: 3; text-align: center; padding: 0 20px; animation: rise .8s var(--out) .2s backwards; }
+.name { position: relative; z-index: 3; text-align: center; padding: 0 20px; }
+.name h1 span { display: inline-block; animation: letter .9s var(--out) .15s backwards; }
+.name h1 span:nth-child(2) { animation-delay: .24s; }
+.name h1 span:nth-child(3) { animation-delay: .33s; }
+.name p { animation: rise .7s var(--out) .5s backwards; }
+.name .act { animation: rise .7s var(--out) .6s backwards; }
 .name h1 { font-size: clamp(130px, min(19vw, 36svh), 270px); line-height: .86; text-shadow: 0 6px 40px rgba(0, 0, 0, .65); }
 .name p { text-wrap: balance; font-size: clamp(18px, 1.7vw, 23px); font-weight: 500; margin-top: 20px; text-shadow: 0 2px 16px #000; }
 @keyframes on { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes letter { from { opacity: 0; transform: translateY(45%) rotate(6deg); } }
 @keyframes arrive { from { opacity: 0; scale: .8; } }
-@keyframes drift { from { translate: 0 -7px; } to { translate: 0 9px; } }
+@keyframes drift { from { translate: 0 -13px; rotate: -.8deg; } to { translate: 0 15px; rotate: .8deg; } }
 
 .act { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
 .name .act { justify-content: center; }
@@ -87,6 +93,8 @@ article .mute { margin-top: 14px; }
 .wp h3 { font-size: 23px; line-height: 1.2; margin-top: 20px; }
 .wp li .mute { margin-top: 8px; }
 
+.pic img { transition: scale .6s var(--out); }
+
 /* About and project pages */
 .band { background: var(--bg2); }
 .stack { display: grid; gap: 88px; }
@@ -101,6 +109,12 @@ article .rows .mute { margin-top: 0; }
 .top h1 { font-size: clamp(50px, 9vw, 124px); }
 .top .tag { font-size: 21px; margin-top: 16px; }
 .l { font-size: 21px; max-width: 640px; margin-top: 18px; }
+.top h1, .top .tag, .top .l, .top .act { animation: rise .7s var(--out) backwards; }
+.top .tag { animation-delay: .07s; }
+.top .l { animation-delay: .13s; }
+.top .act { animation-delay: .2s; }
+.top .main { animation: lift .9s var(--out) .1s backwards; transform-origin: 50% 100%; }
+@keyframes lift { from { transform: perspective(1500px) translateY(50px) rotateX(12deg); } }
 .lost { padding-bottom: 130px; }
 .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
 .case { padding-top: 104px; padding-bottom: 112px; }
@@ -140,6 +154,7 @@ article figcaption .mute { margin: 0; }
   .btn.alt:hover { background: #2a303c; }
   nav a:hover, h3 a:hover, .next a:hover b { color: var(--glow); }
   .feat:hover .pic { transform: none; }
+  .pic:hover img { scale: 1.035; }
   .pic:hover, .shots .shot:hover { border-color: #6b7280; }
 }
 
@@ -147,8 +162,8 @@ article figcaption .mute { margin: 0; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .grid { perspective: 1500px; }
-    .pic { animation: settle linear backwards; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 50% 100%; }
-    @keyframes settle { from { rotate: x 18deg; } }
+    .pic { animation: settle linear backwards; animation-timeline: view(); animation-range: entry 0% cover 38%; transform-origin: 50% 100%; }
+    @keyframes settle { from { rotate: x 26deg; scale: .93; } }
   }
 }
 
@@ -192,6 +207,9 @@ article figcaption .mute { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Text waiting to rise into place, see components/Reveal.tsx */
+@media screen { [data-wait] { opacity: 0; } }
 
 /* Read out by screen readers, not shown */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

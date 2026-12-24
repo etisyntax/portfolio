@@ -101,7 +101,9 @@ export function Hero() {
       </div>
       <div className="veil" aria-hidden="true" />
       <div className="name">
-        <h1>{site.name}</h1>
+        <h1 aria-label={site.name}>
+          {[...site.name].map((letter, i) => <span key={i} aria-hidden="true">{letter}</span>)}
+        </h1>
         <p>Web developer. I build complete websites with React and Next.js.</p>
         <div className="act">
           <a className="btn" href="#work">See my work</a>
