@@ -158,12 +158,15 @@ article figcaption .mute { margin: 0; }
   .pic:hover, .shots .shot:hover { border-color: #6b7280; }
 }
 
-/* Each screenshot tips up into place as you reach it */
+/* Each project fades in and tips up into place as you scroll to it */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .grid { perspective: 1500px; }
     .pic { animation: settle linear backwards; animation-timeline: view(); animation-range: entry 0% cover 38%; transform-origin: 50% 100%; }
-    @keyframes settle { from { rotate: x 26deg; scale: .93; } }
+    .grid article > div, .wp li { animation: fade linear backwards; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .wp .pic { animation: none; }
+    @keyframes fade { from { opacity: 0; translate: 0 70px; } }
+    @keyframes settle { from { opacity: 0; translate: 0 90px; rotate: x 26deg; scale: .9; } }
   }
 }
 

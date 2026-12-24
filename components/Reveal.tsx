@@ -4,10 +4,13 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const blocks = [
-  ".s h2", ".wp > p", ".grid article > div", ".wp li", ".txt p", ".rows > div",
+  ".s h2", ".wp > p", ".txt p", ".rows > div",
   ".case h2", ".note", ".shots figure", ".hard > div", ".does li", ".next",
   ".end h2", ".end .l", ".end .act", ".end ul",
-].join();
+];
+
+// Projects fade in with the scroll itself (see globals.css). Browsers that can't do that get this instead.
+const projects = [".grid .pic", ".grid article > div", ".wp li"];
 
 // Text rises gently into place the first time you reach it.
 // Nothing is hidden unless this script runs, so the page still works without it.
@@ -16,7 +19,8 @@ export function Reveal() {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const waiting = [...document.querySelectorAll<HTMLElement>(blocks)].filter(
+    const all = CSS.supports("animation-timeline: view()") ? blocks : [...blocks, ...projects];
+    const waiting = [...document.querySelectorAll<HTMLElement>(all.join())].filter(
       (el) => el.getBoundingClientRect().top > innerHeight,
     );
     const seen = new IntersectionObserver(
