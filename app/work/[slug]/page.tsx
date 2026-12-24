@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
             <a className="btn alt" href={p.code} target="_blank" rel="noopener">See the code<span className="sr"> (opens in a new tab)</span></a>
           </div>
           <figure className="main">
-            <div className="shot">
+            <div className="shot card">
               <Image src={p.main.src} alt={`${p.name} screenshot`} sizes="(max-width: 1240px) 100vw, 1176px" placeholder="blur" preload />
             </div>
             <figcaption className="mute">{p.main.caption}</figcaption>

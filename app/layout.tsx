@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import Link from "next/link";
+import { Float } from "@/components/Float";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <Reveal />
+        <Float />
       </body>
     </html>
   );
