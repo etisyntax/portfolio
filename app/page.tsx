@@ -21,14 +21,12 @@ function Work({ p, layout }: { p: Project; layout: string }) {
   return (
     <article className={layout}>
       <Link className="pic" href={page} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-        <span className="card">
-          <Image
-            src={p.cover}
-            alt=""
-            placeholder="blur"
-            sizes={layout === "half" ? "(max-width: 820px) 100vw, 580px" : "(max-width: 820px) 100vw, 680px"}
-          />
-        </span>
+        <Image
+          src={p.cover}
+          alt=""
+          placeholder="blur"
+          sizes={layout === "half" ? "(max-width: 820px) 100vw, 580px" : "(max-width: 820px) 100vw, 680px"}
+        />
       </Link>
       <div>
         <h3><Link href={page} target="_blank" rel="noopener">{p.name}<span className="sr"> (opens in a new tab)</span></Link></h3>
@@ -61,9 +59,7 @@ export default function Home() {
               {wordpressSites.map((s) => (
                 <li key={s.name}>
                   <a className="pic" href={s.live} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-                    <span className="card">
-                      <Image src={s.image} alt="" placeholder="blur" sizes="(max-width: 820px) 100vw, 380px" />
-                    </span>
+                    <Image src={s.image} alt="" placeholder="blur" sizes="(max-width: 820px) 100vw, 380px" />
                   </a>
                   <h3><a href={s.live} target="_blank" rel="noopener">{s.name}<span className="sr"> (opens in a new tab)</span></a></h3>
                   <p className="tag">{s.tag}</p>

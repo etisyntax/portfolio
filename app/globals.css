@@ -77,30 +77,9 @@ nav a { text-decoration: none; font-weight: 600; min-height: 44px; display: inli
 .wide { grid-template-columns: 7fr 5fr; }
 .flip { grid-template-columns: 5fr 7fr; }
 .flip .pic { order: 2; }
-.half h3 { margin-top: 44px; }
-
-/* Floating project pictures: --ry and --rx are the resting angles, components/Float.tsx sets the rest */
-.pic, .main { --mx: 0; --my: 0; --s: 0; --f: 1; --ry: 9deg; --rx: 4deg; position: relative; display: block; }
-.pic { isolation: isolate; }
-.pic::before { content: ""; position: absolute; z-index: -1; inset: -14%; background: radial-gradient(closest-side, rgba(255, 140, 70, .3), transparent); transform: translate3d(calc(var(--mx) * 160px), calc(var(--my) * 120px), 0); pointer-events: none; }
-.card {
-  display: block; background: var(--bg2); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 70px -20px #000; transition: border-color .2s ease;
-  transform: perspective(1300px) rotateY(calc(var(--ry) * var(--f) + var(--mx) * 26deg)) rotateX(calc(var(--rx) * var(--f) - var(--my) * 20deg + var(--s) * 16deg));
-  animation: drift 6s ease-in-out infinite alternate;
-}
-[data-away] .card { animation-play-state: paused; }
-.feat .pic { --ry: -15deg; --rx: 5deg; }
-.wide .pic { --ry: 13deg; }
-.flip .pic { --ry: -13deg; }
-.half + .half .pic { --ry: -9deg; }
-.wide .card { animation-duration: 7s; animation-delay: -4s; }
-.half .card { animation-duration: 6.5s; animation-delay: -2s; }
-.half + .half .card { animation-duration: 7.5s; animation-delay: -5s; }
-.wp li:nth-child(2) .pic { --ry: 0deg; --rx: 7deg; }
-.wp li:nth-child(3) .pic { --ry: -9deg; }
-.wp li:nth-child(2) .card { animation-delay: -3s; }
-.wp li:nth-child(3) .card { animation-delay: -5s; }
-.main { --ry: 0deg; --rx: 5deg; }
+.pic { display: block; background: var(--bg2); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); transition: transform .5s var(--out), border-color .2s ease; }
+.feat .pic { border: 0; transform: rotateY(-13deg) rotateX(4deg) scale(.92); box-shadow: -30px 50px 90px -30px #000, 0 0 120px -20px rgba(255, 140, 70, .28); }
+.half h3 { margin-top: 24px; }
 h3 a { text-decoration: none; }
 article .mute { margin-top: 14px; }
 .built { margin-top: 14px; font-size: 17px; }
@@ -112,7 +91,7 @@ article .mute { margin-top: 14px; }
 .wp h2 { font-size: clamp(30px, 3.2vw, 42px); }
 .wp > p { margin-top: 12px; }
 .wp ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; margin-top: 40px; }
-.wp h3 { font-size: 23px; line-height: 1.2; margin-top: 40px; }
+.wp h3 { font-size: 23px; line-height: 1.2; margin-top: 20px; }
 .wp li .mute { margin-top: 8px; }
 
 .pic img { transition: scale .6s var(--out); }
@@ -156,7 +135,6 @@ figure { margin: 0; }
 .main { margin-top: 64px; }
 .main img { aspect-ratio: 1440 / 860; object-fit: cover; object-position: top; }
 article figcaption { margin-top: 14px; font-size: 17px; }
-article .main figcaption { margin-top: 36px; }
 article figcaption .mute { margin: 0; }
 .note { font-size: 17px; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; margin-top: 40px; }
@@ -176,19 +154,16 @@ article figcaption .mute { margin: 0; }
   .btn:hover { background: #ffb57f; }
   .btn.alt:hover { background: #2a303c; }
   nav a:hover, h3 a:hover, .next a:hover b { color: var(--glow); }
+  .feat:hover .pic { transform: none; }
   .pic:hover img { scale: 1.035; }
-  .pic:hover .card, .shots .shot:hover { border-color: #6b7280; }
+  .pic:hover, .shots .shot:hover { border-color: #6b7280; }
 }
 
-/* Each project fades in and tips up into place as you scroll to it */
-@supports (animation-timeline: view()) {
+/* Thin line at the top that fills as you scroll */
+@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .grid { perspective: 1500px; }
-    .pic { animation: settle linear backwards; animation-timeline: view(); animation-range: entry 0% cover 38%; transform-origin: 50% 100%; }
-    .grid article > div, .wp li { animation: fade linear backwards; animation-timeline: view(); animation-range: entry 0% cover 34%; }
-    .wp .pic { animation: none; }
-    @keyframes fade { from { opacity: 0; translate: 0 70px; } }
-    @keyframes settle { from { opacity: 0; translate: 0 90px; rotate: x 26deg; scale: .9; } }
+    body::before { content: ""; position: fixed; z-index: 8; inset: 0 0 auto; height: 3px; background: var(--glow); transform-origin: 0 50%; animation: fill linear both; animation-timeline: scroll(root); }
+    @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   }
 }
 
@@ -201,10 +176,8 @@ article figcaption .mute { margin: 0; }
   .grid { gap: 64px; margin-top: 36px; }
   .feat, .wide, .two { gap: 24px; }
   .feat .pic, .flip .pic { order: 0; }
-  .feat .pic { --ry: -8deg; }
-  .wide .pic, .wp li .pic { --ry: 8deg; }
-  .flip .pic, .wp li:nth-child(2) .pic { --ry: -8deg; }
-  .feat, .wide { gap: 40px; }
+  .feat .pic { transform: none; }
+  .half h3 { margin-top: 24px; }
   .wp { margin-top: 80px; }
   .wp ul { grid-template-columns: minmax(0, 1fr); }
   .txt { font-size: 18px; }
