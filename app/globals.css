@@ -89,7 +89,9 @@ article .mute { margin-top: 14px; }
 .wp { margin-top: 120px; }
 .wp h2 { font-size: clamp(30px, 3.2vw, 42px); }
 .wp > p { margin-top: 12px; }
-.wp ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; margin-top: 40px; }
+.wp ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 56px 32px; margin-top: 40px; }
+.wp li { grid-column: span 2; }
+.wp li:nth-child(-n + 2) { grid-column: span 3; }
 .wp h3 { font-size: 23px; line-height: 1.2; margin-top: 20px; }
 .wp li .mute { margin-top: 8px; }
 
@@ -180,7 +182,8 @@ article figcaption .mute { margin: 0; }
   .feat .pic { transform: none; }
   .half h3 { margin-top: 24px; }
   .wp { margin-top: 80px; }
-  .wp ul { grid-template-columns: minmax(0, 1fr); }
+  .wp ul { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .wp ul li { grid-column: auto !important; }
   .txt { font-size: 18px; }
   .rows div { grid-template-columns: 1fr; }
   .stack { gap: 68px; }

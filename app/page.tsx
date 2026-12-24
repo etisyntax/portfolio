@@ -59,7 +59,7 @@ export default function Home() {
               {wordpressSites.map((s) => (
                 <li key={s.name}>
                   <a className="pic" href={s.live} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-                    <Image src={s.image} alt="" placeholder="blur" sizes="(max-width: 820px) 100vw, 380px" />
+                    <Image src={s.image} alt="" placeholder="blur" sizes="(max-width: 820px) 100vw, 580px" />
                   </a>
                   <h3><a href={s.live} target="_blank" rel="noopener">{s.name}<span className="sr"> (opens in a new tab)</span></a></h3>
                   <p className="tag">{s.tag}</p>
