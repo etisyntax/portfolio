@@ -3,16 +3,16 @@ import { Archivo } from "next/font/google";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font" });
 
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const description =
   "Eti is a web developer who builds complete websites with React and Next.js. See Velora, Keystead, Nexora, LendLoop and StudyFlow.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  metadataBase: new URL(site.url),
   title: { default: "Eti, web developer", template: "%s | Eti" },
   description,
   openGraph: { type: "website", siteName: "Eti", title: "Eti, web developer", description },
