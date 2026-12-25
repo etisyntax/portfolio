@@ -7,6 +7,8 @@ import keysteadEdit from "@/public/work/keystead-edit.webp";
 import keysteadListings from "@/public/work/keystead-listings.webp";
 import keysteadProperty from "@/public/work/keystead-property.webp";
 import lendloop from "@/public/work/lend.webp";
+import lendloopIncoming from "@/public/work/lendloop-incoming.webp";
+import lendloopListings from "@/public/work/lendloop-listings.webp";
 import lendloopTools from "@/public/work/lend2.webp";
 import nexora from "@/public/work/nexora-client.webp";
 import nexoraAdmin from "@/public/work/nexora-admin.webp";
@@ -52,6 +54,59 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "lendloop",
+    name: "LendLoop",
+    tag: "Community lending platform",
+    intro: "Neighbours lend each other tools they already own. Requests, answers and late returns each send their own email.",
+    built: ["Next.js", "TypeScript", "Convex", "Clerk", "n8n"],
+    live: "https://lendloop-hq.vercel.app",
+    code: "https://github.com/etisyntax/lendloop",
+    cover: lendloop,
+    main: { src: lendloop, caption: "The LendLoop homepage." },
+    overview: [
+      "LendLoop is a web app for neighbours who want to borrow tools instead of buying them. Most people use a drill once or twice, then it sits in a cupboard. Borrowing one usually means a long chat, and nobody remembers when it's due back. LendLoop keeps the request, the dates and the reminders in one place.",
+    ],
+    why: "LendLoop began as a take home project for a developer role. I wanted to go past a simple listing site and solve the awkward part of lending, which is asking for your things back. So the app does the reminding.",
+    features: [
+      ["Tools", "Browse what's available and filter by category."],
+      ["Requests", "Ask for the dates you need. Double bookings are blocked."],
+      ["Answers", "Owners approve, decline or mark a tool as returned."],
+      ["Pick up notes", "Kept private, and deleted when the tool comes back."],
+      ["Emails", "Sent when a loan changes, and once a day when a tool is late."],
+      ["Admin page", "Manage listings and loans, and award a Trusted Lender badge."],
+    ],
+    shots: [
+      { src: lendloopTools, name: "Available tools", caption: "Everything neighbours can borrow, by category." },
+      { src: lendloopIncoming, name: "Incoming requests", caption: "Owners see every loan and which emails went out." },
+      { src: lendloopListings, name: "My listings", caption: "Owners add their tools and see which ones are out on loan." },
+    ],
+    tech: [
+      ["Frontend", "Next.js, TypeScript and Tailwind CSS, hosted on Vercel."],
+      ["Database", "Convex stores the tools, loans and email records. The loan rules run there too, so the browser can't skip them."],
+      ["Authentication", "Clerk handles sign up and sign in."],
+      ["Integrations", "n8n runs the automations and sends emails through Gmail."],
+      ["Payments", "None, because borrowing is free."],
+    ],
+    hard: [
+      ["Never sending the same email twice", "Each email has its own key in the database. The automation must claim that key before sending, so running it again sends nothing extra."],
+      ["Trusting messages between two systems", "The app and the automation sign every message they exchange. Anything unsigned, changed or older than five minutes is refused."],
+      ["Coping when email fails", "The loan is saved first, then the email is sent. If sending fails, it tries again, and the admin gets an alert."],
+    ],
+    learned: [
+      "Keeping important rules on the server.",
+      "Planning for the same message arriving twice.",
+      "Connecting separate services securely.",
+      "Testing with real accounts and real inboxes.",
+    ],
+    details: [
+      ["Project type", "Full stack web app"],
+      ["Technologies", "Next.js, TypeScript, Tailwind CSS, Convex, Clerk, n8n"],
+      ["Status", "Live"],
+      ["Timeline", "December 2026"],
+      ["My role", "Design and full stack development"],
+    ],
+  },
   {
     slug: "velora",
     name: "Velora",
@@ -227,55 +282,6 @@ export const projects: Project[] = [
       ["Status", "Live, with card payments planned"],
       ["Timeline", "December 2026"],
       ["My role", "Design and development"],
-    ],
-  },
-  {
-    slug: "lendloop",
-    name: "LendLoop",
-    tag: "Community lending platform",
-    intro: "Neighbours lend each other tools they already own. Requests, answers and late returns each send their own email.",
-    built: ["Next.js", "TypeScript", "Convex", "Clerk", "n8n"],
-    live: "https://lendloop-hq.vercel.app",
-    code: "https://github.com/etisyntax/lendloop",
-    cover: lendloop,
-    main: { src: lendloop, caption: "The LendLoop homepage." },
-    overview: [
-      "LendLoop is a web app for neighbours who want to borrow tools instead of buying them. Most people use a drill once or twice, then it sits in a cupboard. Borrowing one usually means a long chat, and nobody remembers when it's due back. LendLoop keeps the request, the dates and the reminders in one place.",
-    ],
-    why: "LendLoop began as a take home project for a developer role. I wanted to go past a simple listing site and solve the awkward part of lending, which is asking for your things back. So the app does the reminding.",
-    features: [
-      ["Tools", "Browse what's available and filter by category."],
-      ["Requests", "Ask for the dates you need. Double bookings are blocked."],
-      ["Answers", "Owners approve, decline or mark a tool as returned."],
-      ["Pick up notes", "Kept private, and deleted when the tool comes back."],
-      ["Emails", "Sent when a loan changes, and once a day when a tool is late."],
-      ["Admin page", "Manage listings and loans, and award a Trusted Lender badge."],
-    ],
-    shots: [{ src: lendloopTools, name: "Available tools", caption: "Everything neighbours can borrow, by category." }],
-    tech: [
-      ["Frontend", "Next.js, TypeScript and Tailwind CSS, hosted on Vercel."],
-      ["Database", "Convex stores the tools, loans and email records. The loan rules run there too, so the browser can't skip them."],
-      ["Authentication", "Clerk handles sign up and sign in."],
-      ["Integrations", "n8n runs the automations and sends emails through Gmail."],
-      ["Payments", "None, because borrowing is free."],
-    ],
-    hard: [
-      ["Never sending the same email twice", "Each email has its own key in the database. The automation must claim that key before sending, so running it again sends nothing extra."],
-      ["Trusting messages between two systems", "The app and the automation sign every message they exchange. Anything unsigned, changed or older than five minutes is refused."],
-      ["Coping when email fails", "The loan is saved first, then the email is sent. If sending fails, it tries again, and the admin gets an alert."],
-    ],
-    learned: [
-      "Keeping important rules on the server.",
-      "Planning for the same message arriving twice.",
-      "Connecting separate services securely.",
-      "Testing with real accounts and real inboxes.",
-    ],
-    details: [
-      ["Project type", "Full stack web app"],
-      ["Technologies", "Next.js, TypeScript, Tailwind CSS, Convex, Clerk, n8n"],
-      ["Status", "Live"],
-      ["Timeline", "December 2026"],
-      ["My role", "Design and full stack development"],
     ],
   },
   {

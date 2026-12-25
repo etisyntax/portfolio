@@ -90,7 +90,7 @@ export default function Home() {
             <h2>Experience &amp; Education</h2>
             <dl className="rows">
               <div>
-                <dt>July 2026 to present</dt>
+                <dt>June 2026 to present</dt>
                 <dd>
                   <b>Web Developer Intern, remote</b>
                   <span className="mute">WordPress sites for clients in the UK, Australia and Nigeria, plus SEO and site audits.</span>
