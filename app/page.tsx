@@ -14,7 +14,7 @@ const skills = [
   ["Tools and hosting", "Git, GitHub, Vercel, cPanel"],
 ];
 
-const layouts = ["feat", "wide", "half", "half", "wide flip"];
+const layouts = ["feat", "wide", "half", "half", "wide flip", "wide"];
 
 function Work({ p, layout }: { p: Project; layout: string }) {
   const page = `/work/${p.slug}`;

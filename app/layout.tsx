@@ -9,7 +9,7 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font" });
 
 const description =
-  "Eti is a web developer who builds complete websites with React and Next.js. See Velora, Keystead, Nexora, LendLoop and StudyFlow.";
+  "Eti is a web developer who builds complete websites with React and Next.js. See LendLoop, Aurelle, Velora, Keystead, Nexora and StudyFlow.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

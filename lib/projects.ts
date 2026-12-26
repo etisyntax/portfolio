@@ -1,4 +1,9 @@
 import type { StaticImageData } from "next/image";
+import aurelle from "@/public/work/aurelle.webp";
+import aurelleBooking from "@/public/work/aurelle-booking.webp";
+import aurelleMenu from "@/public/work/aurelle-menu.webp";
+import aurelleStaff from "@/public/work/aurelle-staff.webp";
+import aurelleTakings from "@/public/work/aurelle-takings.webp";
 import keystead from "@/public/work/keystead.webp";
 import keysteadAdmin from "@/public/work/keystead-admin.webp";
 import keysteadAgent from "@/public/work/keystead-agent.webp";
@@ -103,6 +108,66 @@ export const projects: Project[] = [
       ["Project type", "Full stack web app"],
       ["Technologies", "Next.js, TypeScript, Tailwind CSS, Convex, Clerk, n8n"],
       ["Status", "Live"],
+      ["Timeline", "December 2026"],
+      ["My role", "Design and full stack development"],
+    ],
+  },
+  {
+    slug: "aurelle",
+    name: "Aurelle",
+    tag: "Restaurant website and dashboards",
+    intro: "Guests book a table or order food from three kitchens. Staff run each kitchen, and the owner sees the takings.",
+    built: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    live: "https://aurelle-hq.vercel.app",
+    code: "https://github.com/etisyntax/AURELLE",
+    cover: aurelle,
+    main: { src: aurelle, caption: "The Aurelle homepage." },
+    overview: [
+      "Aurelle is a website and management system for a restaurant with kitchens in Lagos, Abuja and Port Harcourt. Guests book tables, order for delivery or pickup and follow their orders. Each kitchen's staff handle their own bookings and orders. The owner sees every kitchen from one dashboard.",
+      "It's a personal project, built from a client-style brief. The restaurant isn't real.",
+    ],
+    why: "I wanted to go past a restaurant site that only shows a menu. The harder part is what happens after a guest books or orders: the right kitchen has to see it, the table has to be free, and the owner has to know what came in.",
+    features: [
+      ["Table booking", "Pick a kitchen, date and party size, and see the times that are free."],
+      ["Online ordering", "Delivery or pickup, with delivery areas and fees for each kitchen."],
+      ["Order tracking", "Guests follow an order from received to delivered."],
+      ["Guest accounts", "Bookings, past orders, saved details and an Order again button."],
+      ["Kitchen orders board", "New, In the kitchen and Ready, with timers and a sound for new orders."],
+      ["Sold out dishes", "Staff mark a dish sold out at their kitchen, and it comes back the next day."],
+      ["Takings", "Every order listed by day or month, with statements to download as CSV or PDF."],
+      ["Team and menu", "The owner adds staff by email address, gives them a kitchen and changes menu prices."],
+    ],
+    shots: [
+      { src: aurelleBooking, name: "Book a table", caption: "Choose a kitchen, guests and date, then a free time." },
+      { src: aurelleMenu, name: "Menu", caption: "Dishes with photos and prices. Guests add them to an order from here." },
+      { src: aurelleStaff, name: "Kitchen orders", caption: "Staff move each order from new to ready, with a timer on every ticket." },
+      { src: aurelleTakings, name: "Admin takings", caption: "Totals, each kitchen and the best sellers, from today to the last 12 months." },
+    ],
+    shotsNote: "The staff and admin screens show sample data.",
+    tech: [
+      ["Frontend", "Next.js 15 with the App Router, TypeScript and Tailwind CSS 4."],
+      ["Database", "Supabase Postgres. Prices, totals and booking rules are worked out there, so the browser can't change them."],
+      ["Authentication", "Supabase Auth, with guest, staff and admin roles. Only an admin can give someone staff or admin access."],
+      ["Live updates", "Supabase Realtime refreshes the staff screens, with a regular check as a backup."],
+      ["Testing", "More than 100 database checks, covering guests, customers, staff and the admin."],
+      ["Payments", "Guests pay on delivery or at pickup. Online card payment is planned."],
+      ["Hosting", "Vercel, in a region close to the database."],
+    ],
+    hard: [
+      ["Not overbooking a time", "Two guests can try to book the last seats at the same moment. The database handles bookings for the same kitchen and time one after the other, and counts the guests before it accepts each one."],
+      ["Keeping each kitchen separate", "Staff in Lagos shouldn't see Abuja's orders. The database checks each person's role and kitchen, so the rule holds even if someone goes around the interface."],
+      ["Orders sent twice", "A double tap or a slow network can send the same order again. Each order carries its own key, so a repeat returns the first order and doesn't create a new one."],
+    ],
+    learned: [
+      "Designing one system for guests, staff and an owner.",
+      "Handling two people booking at the same moment.",
+      "Testing database rules as each kind of user.",
+      "Keeping prices and totals on the server.",
+    ],
+    details: [
+      ["Project type", "Full stack restaurant website"],
+      ["Technologies", "Next.js 15, React 19, TypeScript, Tailwind CSS 4, Supabase, Vercel"],
+      ["Status", "Live, with card payments planned"],
       ["Timeline", "December 2026"],
       ["My role", "Design and full stack development"],
     ],
